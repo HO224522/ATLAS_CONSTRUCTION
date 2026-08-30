@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atlas Global Construction | Accueil</title>
+    <title>Atlas Global Construction | Accueil & Assistant IA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
@@ -111,6 +111,7 @@
             font-weight: 600;
             border-right: 1px solid var(--grid-line);
             transition: all 0.2s ease;
+            cursor: pointer;
         }
 
         nav.nav-tabs a:last-child {
@@ -119,6 +120,17 @@
 
         nav.nav-tabs a:hover, nav.nav-tabs a.active {
             background-color: var(--text-color);
+            color: #fff;
+        }
+
+        nav.nav-tabs a.nav-ai-btn {
+            background-color: rgba(230, 95, 43, 0.08);
+            color: var(--primary-orange);
+            font-weight: 700;
+        }
+
+        nav.nav-tabs a.nav-ai-btn:hover {
+            background-color: var(--primary-orange);
             color: #fff;
         }
 
@@ -304,6 +316,291 @@
         .footer-col h5 { color: var(--primary-orange); text-transform: uppercase; font-size: 0.8rem; margin-bottom: 20px; letter-spacing: 0.1em;}
         .footer-col p, .footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; display: block; margin-bottom: 8px;}
 
+        /* --- MODULE ASSISTANT IA (SWISS DESIGN WIDGET) --- */
+        .ai-fab-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background-color: #0b0c10;
+            color: #ffffff;
+            border: 2px solid var(--primary-orange);
+            padding: 14px 22px;
+            border-radius: 0;
+            font-family: var(--font-swiss);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .ai-fab-button:hover {
+            background-color: var(--primary-orange);
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(230, 95, 43, 0.35);
+        }
+
+        .ai-fab-pulse {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-orange);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 rgba(230, 95, 43, 0.7);
+            animation: pulse-ring 2s infinite;
+        }
+
+        .ai-fab-button:hover .ai-fab-pulse {
+            background-color: #ffffff;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(230, 95, 43, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(230, 95, 43, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(230, 95, 43, 0);
+            }
+        }
+
+        .ai-chat-window {
+            position: fixed;
+            bottom: 90px;
+            right: 30px;
+            width: 420px;
+            max-width: calc(100vw - 40px);
+            height: 600px;
+            max-height: calc(100vh - 120px);
+            background-color: #ffffff;
+            border: 2px solid #0b0c10;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.97);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .ai-chat-window.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .ai-chat-header {
+            background-color: #0b0c10;
+            color: #ffffff;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--primary-orange);
+        }
+
+        .ai-chat-title {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ai-chat-title h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .ai-chat-title span {
+            font-family: monospace;
+            font-size: 0.7rem;
+            color: var(--primary-orange);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 2px;
+        }
+
+        .ai-chat-close {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #ffffff;
+            font-size: 1.2rem;
+            width: 32px;
+            height: 32px;
+            line-height: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ai-chat-close:hover {
+            background-color: var(--primary-orange);
+            border-color: var(--primary-orange);
+        }
+
+        .ai-chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ai-msg {
+            max-width: 85%;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            padding: 12px 16px;
+            position: relative;
+            animation: fadeInMsg 0.25s ease-out forwards;
+        }
+
+        @keyframes fadeInMsg {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ai-msg.bot {
+            align-self: flex-start;
+            background-color: #ffffff;
+            color: var(--text-color);
+            border-left: 3px solid var(--primary-orange);
+            border-top: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .ai-msg.user {
+            align-self: flex-end;
+            background-color: var(--text-color);
+            color: #ffffff;
+            border-right: 3px solid var(--primary-orange);
+        }
+
+        .ai-msg-time {
+            font-family: monospace;
+            font-size: 0.65rem;
+            opacity: 0.5;
+            margin-top: 6px;
+            display: block;
+            text-align: right;
+        }
+
+        .ai-quick-prompts {
+            padding: 10px 20px 5px 20px;
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: thin;
+        }
+
+        .ai-prompt-btn {
+            background-color: #f1f3f5;
+            border: 1px solid #ced4da;
+            color: #0b0c10;
+            font-family: var(--font-swiss);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .ai-prompt-btn:hover {
+            background-color: var(--text-color);
+            color: #ffffff;
+            border-color: var(--text-color);
+        }
+
+        .ai-chat-footer {
+            padding: 15px 20px;
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .ai-input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 1px solid #ced4da;
+            font-family: var(--font-swiss);
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .ai-input:focus {
+            border-color: var(--primary-orange);
+        }
+
+        .ai-send-btn {
+            background-color: var(--text-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px 18px;
+            font-family: var(--font-swiss);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .ai-send-btn:hover {
+            background-color: var(--primary-orange);
+        }
+
+        .ai-typing-indicator {
+            align-self: flex-start;
+            background-color: #ffffff;
+            padding: 10px 16px;
+            border-left: 3px solid var(--primary-orange);
+            border-top: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            display: none;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .ai-typing-indicator span {
+            width: 6px;
+            height: 6px;
+            background-color: #888;
+            border-radius: 50%;
+            display: inline-block;
+            animation: bounce 1.2s infinite ease-in-out;
+        }
+
+        .ai-typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .ai-typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
         /* --- RESPONSIVE STRUCTURALADAPTATION --- */
         @media (max-width: 1024px) {
             .swiss-grid-container { grid-template-columns: repeat(2, 1fr); }
@@ -329,6 +626,19 @@
             footer.grid-block { grid-template-columns: 1fr; }
             .footer-col { border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 25px; }
             .footer-col:last-child { border-bottom: none; }
+
+            .ai-chat-window {
+                right: 10px;
+                left: 10px;
+                width: auto;
+                bottom: 80px;
+                height: 520px;
+            }
+            .ai-fab-button {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 18px;
+            }
         }
     </style>
 </head>
@@ -347,6 +657,7 @@
                 <a href="#realisations">Nos Réalisations</a>
                 <a href="#avis">Avis Clients</a>
                 <a href="#contact">Contact</a>
+                <a class="nav-ai-btn" id="navAiToggle">✨ Assistant IA</a>
             </nav>
         </header>
 
@@ -460,5 +771,174 @@
 
     </div>
 
+    <!-- BOUTON ET WIDGET ASSISTANT IA -->
+    <button class="ai-fab-button" id="aiFabBtn" aria-label="Ouvrir l'Assistant IA Atlas">
+        <span class="ai-fab-pulse"></span>
+        <span>Assistant IA</span>
+    </button>
+
+    <div class="ai-chat-window" id="aiChatWindow">
+        <div class="ai-chat-header">
+            <div class="ai-chat-title">
+                <h3>Atlas IA Assistant</h3>
+                <span>● Intelligence Virtuelle GC v1.0</span>
+            </div>
+            <button class="ai-chat-close" id="aiChatClose" aria-label="Fermer le chat">&times;</button>
+        </div>
+
+        <div class="ai-chat-body" id="aiChatBody">
+            <div class="ai-msg bot">
+                Bonjour ! Je suis l'<strong>Assistant Virtuel d'Atlas Global Construction</strong>. 🏛️<br><br>
+                Comment puis-je vous aider aujourd'hui ? Vous pouvez me poser des questions sur nos services, nos projets, notre siège à Ouagadougou ou demander un devis.
+                <span class="ai-msg-time" id="initialTime"></span>
+            </div>
+            <div class="ai-typing-indicator" id="aiTyping">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <div class="ai-quick-prompts">
+            <button class="ai-prompt-btn" onclick="sendQuickPrompt('Quels sont vos services ?')">Nos Services</button>
+            <button class="ai-prompt-btn" onclick="sendQuickPrompt('Comment obtenir un devis ?')">Demander un devis</button>
+            <button class="ai-prompt-btn" onclick="sendQuickPrompt('Où se trouve votre siège et vos contacts ?')">Contact &amp; Adresse</button>
+            <button class="ai-prompt-btn" onclick="sendQuickPrompt('Quels sont vos derniers projets ?')">Projets récents</button>
+        </div>
+
+        <div class="ai-chat-footer">
+            <input type="text" id="aiInput" class="ai-input" placeholder="Posez votre question à l'IA Atlas..." autocomplete="off">
+            <button id="aiSendBtn" class="ai-send-btn">Envoyer</button>
+        </div>
+    </div>
+
+    <!-- SCRIPT DU MOTEUR D'INTELLIGENCE ARTIFICIELLE ATLAS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialisation de l'heure
+            const timeSpan = document.getElementById('initialTime');
+            if (timeSpan) {
+                const now = new Date();
+                timeSpan.textContent = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+            }
+
+            // Éléments du DOM
+            const fabBtn = document.getElementById('aiFabBtn');
+            const chatWindow = document.getElementById('aiChatWindow');
+            const closeBtn = document.getElementById('aiChatClose');
+            const navAiToggle = document.getElementById('navAiToggle');
+            const chatBody = document.getElementById('aiChatBody');
+            const inputField = document.getElementById('aiInput');
+            const sendBtn = document.getElementById('aiSendBtn');
+            const typingIndicator = document.getElementById('aiTyping');
+
+            // Toggle Affichage Chat
+            function toggleChat() {
+                chatWindow.classList.toggle('active');
+                if (chatWindow.classList.contains('active')) {
+                    inputField.focus();
+                }
+            }
+
+            fabBtn.addEventListener('click', toggleChat);
+            navAiToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                chatWindow.classList.add('active');
+                inputField.focus();
+            });
+            closeBtn.addEventListener('click', toggleChat);
+
+            // Obtenir l'heure formatée
+            function getCurrentTimeStr() {
+                const now = new Date();
+                return now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+            }
+
+            // Ajouter un message à l'interface
+            function appendMessage(sender, htmlContent) {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = `ai-msg ${sender}`;
+                msgDiv.innerHTML = htmlContent + `<span class="ai-msg-time">${getCurrentTimeStr()}</span>`;
+
+                chatBody.insertBefore(msgDiv, typingIndicator);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+
+            // Base de connaissances et générateur de réponses IA
+            function generateAiResponse(userMessage) {
+                const lower = userMessage.toLowerCase().trim();
+
+                // Salutations
+                if (lower.match(/^(bonjour|salut|hello|coucou|bonsoir|hey|hi)/i)) {
+                    return "Bonjour ! Ravi de échanger avec vous. Que puis-je faire pour vous concernant vos projets de construction et d'infrastructure ?";
+                }
+
+                // Devis / Prix / Tarifs
+                if (lower.includes('devis') || lower.includes('prix') || lower.includes('tarif') || lower.includes('coût') || lower.includes('combien')) {
+                    return "Pour toute demande de devis personnalisé ou d'estimation technique, notre équipe d'ingénieurs est à votre entière disposition.<br><br>Vous pouvez nous contacter directement par téléphone au <strong>+226 54 36 43 10</strong> / <strong>+226 05 31 41 37</strong> ou nous envoyer votre cahier des charges par email à <a href='mailto:atlas.globalconstruction.bf@gmail.com' style='color:var(--primary-orange);'>atlas.globalconstruction.bf@gmail.com</a>.";
+                }
+
+                // Contact / Adresse / Téléphone / Mail / Siège
+                if (lower.includes('contact') || lower.includes('adresse') || lower.includes('téléphone') || lower.includes('tel') || lower.includes('mail') || lower.includes('siège') || lower.includes('ouaga') || lower.includes('où')) {
+                    return "📍 <strong>Siège Social :</strong> Atlas Global Construction, Ouagadougou, Burkina Faso.<br>📞 <strong>Lignes directes :</strong> +226 54 36 43 10 / +226 05 31 41 37<br>✉️ <strong>Email :</strong> atlas.globalconstruction.bf@gmail.com";
+                }
+
+                // Services / Domaines d'activité
+                if (lower.includes('service') || lower.includes('activité') || lower.includes('travaux') || lower.includes('bâtiment') || lower.includes('infrastructure') || lower.includes('faires')) {
+                    return "Atlas Global Construction intervient sur les domaines majeurs suivants :<br>• <strong>Bâtiments Résidentiels & Tertiaires :</strong> Conception et réalisation moderne modulaire.<br>• <strong>Infrastructures & Superstructures :</strong> Projets industriels, génie civil de haute précision.<br>• <strong>Renovation & Architecture :</strong> Structures éco-responsables à haute efficacité énergétique.";
+                }
+
+                // Projets / Réalisations
+                if (lower.includes('projet') || lower.includes('réalisation') || lower.includes('chantier') || lower.includes('récent') || lower.includes('horizon')) {
+                    return "Voici quelques-unes de nos réalisations phares :<br>🏢 <strong>Complexe Résidentiel Horizon :</strong> Structure modulaire moderne à haute performance.<br>🏛️ <strong>Siège Corporatif Atlas :</strong> Architecture d'avant-garde éco-responsable.<br>⚙️ <strong>Projets Industriel & Superstructures (2025-2026) :</strong> Livrés dans le respect strict des exigences techniques et des délais.";
+                }
+
+                // Valeurs / Engagements / Qualité / Sécurité
+                if (lower.includes('valeur') || lower.includes('qualité') || lower.includes('sécurité') || lower.includes('engagement') || lower.includes('durabilité') || lower.includes('pourquoi')) {
+                    return "Nos 4 piliers d'excellence sont :<br>1. <strong>Qualité :</strong> Conformation aux standards internationaux les plus stricts.<br>2. <strong>Sécurité :</strong> Priorité absolue pour nos équipes sur le terrain.<br>3. <strong>Engagement :</strong> Respect des délais et transparence contractuelle.<br>4. <strong>Durabilité :</strong> Choix de matériaux et méthodes éco-responsables.";
+                }
+
+                // Merci / Remerciements
+                if (lower.includes('merci') || lower.includes('parfait') || lower.includes('super') || lower.includes('top')) {
+                    return "C'est un plaisir ! N'hésitez pas si vous avez d'autres questions. Atlas Global Construction reste à votre service.";
+                }
+
+                // Réponse par défaut polyvalente
+                return "Merci pour votre message ! En tant qu'assistant virtuel d'Atlas Global Construction, je peux vous renseigner sur nos <strong>services</strong>, nos <strong>réalisations</strong>, nos <strong>engagements</strong> ou nos <strong>coordonnées de contact</strong> à Ouagadougou (+226 54 36 43 10).<br><br>Que souhaitez-vous savoir plus précisément ?";
+            }
+
+            // Traitement de l'envoi d'un message
+            function handleUserSend() {
+                const text = inputField.value.trim();
+                if (!text) return;
+
+                // Afficher message utilisateur
+                appendMessage('user', text);
+                inputField.value = '';
+
+                // Activer l'indicateur de saisie IA
+                typingIndicator.style.display = 'flex';
+                chatBody.scrollTop = chatBody.scrollHeight;
+
+                // Simuler la réflexion de l'IA (delais naturel 600-1000ms)
+                setTimeout(() => {
+                    typingIndicator.style.display = 'none';
+                    const response = generateAiResponse(text);
+                    appendMessage('bot', response);
+                }, 750);
+            }
+
+            sendBtn.addEventListener('click', handleUserSend);
+            inputField.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    handleUserSend();
+                }
+            });
+
+            // Prompt rapide
+            window.sendQuickPrompt = function(promptText) {
+                inputField.value = promptText;
+                handleUserSend();
+            };
+        });
+    </script>
 </body>
 </html>
